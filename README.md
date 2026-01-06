@@ -28,6 +28,7 @@ The implementation leverages **.NET 10 high-performance primitives** such as `Sp
 - Uses **`.NET 10 AlternateLookup<ReadOnlySpan<char>>`** for dictionary access.
 - Enables **zero heap allocations** for string keys.
 - Significantly reduces GC pressure compared to traditional `string`-based lookups.
+- Support multi-format trade parsing (CSV, JSON)
 
 ---
 
