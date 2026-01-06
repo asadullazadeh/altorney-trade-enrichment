@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TradeEnrichment.API/TradeEnrichment.API.csproj" />
+    <Project Path="src/TradeEnrichment.Domain/TradeEnrichment.Domain.csproj" />
+    <Project Path="src/TradeEnrichment.Application/TradeEnrichment.Application.csproj" Id="0d5771b5-b3f8-43cb-bb58-97e9b8be128b" />
+    <Project Path="src/TradeEnrichment.Infrastructure/TradeEnrichment.Infrastructure.csproj" Id="11d04487-747d-4da0-af8c-6454936e480a" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TradeEnrichment.UnitTests/TradeEnrichment.UnitTests.csproj" Id="bd1dcfb7-2300-432a-9a77-79d2bc5e9e89" />
+  </Folder>
+</Solution>

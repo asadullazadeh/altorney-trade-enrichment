@@ -1,0 +1,6 @@
+@TradeEnrichment.API_HostAddress = http://localhost:5278/api
+
+POST {{TradeEnrichment.API_HostAddress}}/v1/enrich
+Accept: text/csv
+
+### --form 'file=@"/C:/Users/tasadullazadeh/Desktop/middleSizeTrade.csv"'
