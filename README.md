@@ -86,7 +86,8 @@ This design is well-suited for financial data processing, large-scale ETL worklo
 	```cmd
    curl -X POST "http://localhost:5278/api/v1/enrich" -F "file=@C:\Users\tasadullazadeh\Desktop\middleSizeTrade.csv" -o C:\Users\tasadullazadeh\Desktop\enriched_trades.csv
    ```
-   
+
+[![result_trdae.png](https://s6.iimage.su/s/06/gPBBN2GxZaszdWmZMoncgkFdtaS9o5MZbPCCf1bY.png)](https://iimg.su/i/PBBN2G)
 ------
 
 ## Project Improvement Summary
@@ -102,3 +103,5 @@ The project could be further strengthened by adding **Integration Tests** to val
 From an architectural standpoint, a more comprehensive application of **Domain-Driven Design (DDD)** patterns—such as aggregates, repositories, and domain services—could be implemented if the domain logic grows in complexity. Furthermore, documenting all public methods would improve readability and make onboarding easier for future contributors.
 
 Finally, it is important to acknowledge the **trade-offs** involved. Some of these improvements may introduce additional complexity and risk **overengineering**. Any enhancements should be carefully balanced against the project’s primary goals, particularly its focus on performance and simplicity.
+
+
