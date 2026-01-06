@@ -4,7 +4,7 @@
 
 The **Enrichment API** is a high-throughput, low-latency data processing pipeline designed to enrich large volumes of trade records against a product catalog with minimal memory usage and near-zero allocations.
 
-In a benchmark run, the API successfully processed **1,048,576 trade records** and enriched them against a **79,992-row product catalog** in approximately **15 seconds**, achieving a peak throughput of **27.6 MB/s**.
+In a benchmark run, the API successfully processed **1,048,576 trade records** and enriched them against a **79,992-row product catalog** in approximately **14 seconds**, achieving a peak throughput of **27.6 MB/s**.
 
 The implementation leverages **.NET 10 high-performance primitives** such as `Span<T>`, `System.Threading.Channels`, and `AlternateLookup` to maximize CPU utilization while keeping Garbage Collection (GC) overhead extremely low.
 
@@ -14,7 +14,7 @@ The implementation leverages **.NET 10 high-performance primitives** such as `Sp
 
 - **Trades processed:** 1,048,576  
 - **Product catalog size:** 79,992 records  
-- **Processing time:** ~15 seconds  
+- **Processing time:** ~14 seconds  
 - **Heap allocations during lookups:** Zero  
 - **Memory usage:** Constant (no full-file buffering)
 
@@ -82,7 +82,11 @@ This design is well-suited for financial data processing, large-scale ETL worklo
    ```bash
    dotnet run --project src/TradeEnrichment.API
    ```
-
+3.
+	```cmd
+   curl -X POST "http://localhost:5278/api/v1/enrich" -F "file=@C:\Users\tasadullazadeh\Desktop\middleSizeTrade.csv" -o C:\Users\tasadullazadeh\Desktop\enriched_trades.csv
+   ```
+   
 ------
 
 ## Project Improvement Summary

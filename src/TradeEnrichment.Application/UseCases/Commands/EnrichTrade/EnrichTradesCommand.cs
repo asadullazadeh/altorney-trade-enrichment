@@ -6,6 +6,13 @@ namespace TradeEnrichment.Application.UseCases.Commands.EnrichTrade
     public class EnrichTradesCommand : IStreamRequest<EnrichedTradeDto>
     {
         public Stream TradeDataStream { get; }
-        public EnrichTradesCommand(Stream stream) => TradeDataStream = stream;
+
+        public string ContentType { get; }
+
+        public EnrichTradesCommand(Stream stream, string contentType)
+        {
+            TradeDataStream = stream;
+            ContentType = contentType;
+        }
     }
 }

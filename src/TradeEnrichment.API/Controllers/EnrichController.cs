@@ -43,7 +43,7 @@ namespace TradeEnrichment.API.Controllers
         {
             if (file is null) return BadRequest();
 
-            var tradeStream = _mediator.CreateStream(new EnrichTradesCommand(file.OpenReadStream()), cancellationToken);
+            var tradeStream = _mediator.CreateStream(new EnrichTradesCommand(file.OpenReadStream(), file.ContentType), cancellationToken);
 
             return new TradeCsvResult<EnrichedTradeDto>(tradeStream, "enriched_trades.csv");
         }

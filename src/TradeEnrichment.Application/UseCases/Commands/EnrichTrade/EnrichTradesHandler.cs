@@ -1,4 +1,5 @@
-﻿using MediatR;
+﻿using CsvHelper;
+using MediatR;
 using Microsoft.Extensions.Logging;
 using System.Globalization;
 using System.Runtime.CompilerServices;
@@ -15,12 +16,14 @@ namespace TradeEnrichment.Application.UseCases.Commands.EnrichTrade
         private readonly IProductRepository _productRepository;
         private readonly ITradeEnrichmentService _enrichmentService;
         private readonly ILogger<EnrichTradesHandler> _logger;
+        private readonly ITradeParserFactory _tradeParserFactory;
         private readonly int _maxDegreeOfParallelism;
 
         public EnrichTradesHandler(
             IProductRepository productRepository,
             ITradeEnrichmentService enrichmentService,
-            ILogger<EnrichTradesHandler> logger)
+            ILogger<EnrichTradesHandler> logger,
+            ITradeParserFactory tradeParserFactory)
         {
             _productRepository = productRepository;
             _enrichmentService = enrichmentService;
@@ -31,12 +34,16 @@ namespace TradeEnrichment.Application.UseCases.Commands.EnrichTrade
             _logger.LogInformation(
                 "EnrichTradesHandler initialized with parallelism: {Parallelism}",
                 _maxDegreeOfParallelism);
+            _tradeParserFactory = tradeParserFactory;
         }
 
         public async IAsyncEnumerable<EnrichedTradeDto> Handle(
             EnrichTradesCommand request,
             [EnumeratorCancellation] CancellationToken ct)
         {
+            // var _tradeParser = _tradeParserFactory.GetParser(request.ContentType); // if needed in future JSON/CSV/etc.
+            // _tradeParser.GetTradesAsync(request.TradeDataStream, ct);
+
             var inputChannel = Channel.CreateBounded<string>(new BoundedChannelOptions(10_000)
             {
                 SingleWriter = true,

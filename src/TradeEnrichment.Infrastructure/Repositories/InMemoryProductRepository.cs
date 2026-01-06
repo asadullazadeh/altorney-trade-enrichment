@@ -9,8 +9,6 @@ namespace TradeEnrichment.Infrastructure.Repositories
 
         public InMemoryProductRepository(string path = "Resources/largeSizeProduct.csv")
         {
-            //var path = "Resources/largeSizeProduct.csv";
-
             var fullPath = Path.GetFullPath(path);
             if (!File.Exists(fullPath))
             {

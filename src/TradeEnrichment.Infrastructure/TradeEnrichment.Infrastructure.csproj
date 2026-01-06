@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\TradeEnrichment.Application\TradeEnrichment.Application.csproj" />
     <ProjectReference Include="..\TradeEnrichment.Domain\TradeEnrichment.Domain.csproj" />
   </ItemGroup>
 
